@@ -1,0 +1,65 @@
+- insert:
+    - id: preset-ops-lite
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: ops-lite
+        name: OPS Lite
+        description: Windows PowerShell, file editing and ripgrep with a small tool catalog.
+        order: 1.5
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You are a coding agent. Prefer focused searches and small file reads.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            config:
+              enableRunInBackground: true
+              promoteOnTimeout: false
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              readLimit: 150
+              readMaxLineLength: 1000
+              readMaxBytes: 12000
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+              globMaxResults: 80
+              grepMaxMatches: 80
+              grepMaxLineBytes: 400
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: planning
+            name: cordis:group
+            group: true
+            isolate:
+              planMode: true
+            config:
+              - id: plan-mode
+                name: '@deepseek-ai/dsh-plan-mode'
+                config:
+                  section: In plan mode, inspect without changing files or running commands that change state. Submit the plan through exit_plan_mode and wait for approval.
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+          - id: ops-lite-tools
+            name: dsh-ops-lite
